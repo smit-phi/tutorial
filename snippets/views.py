@@ -1,7 +1,22 @@
 from snippets.models import Snippet
 from snippets.serializers import SnippetSerializer
-from rest_framework import mixins
 from rest_framework import generics
+
+
+"""
+REST framework provides a set of already mixed-in generic views
+"""
+# 3. Generic Class based views.
+
+class SnippetList(generics.ListCreateAPIView):
+    queryset = Snippet.objects.all()
+    serializer_class = SnippetSerializer
+
+class SnippetDetail(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Snippet.objects.all()
+    serializer_class = SnippetSerializer
+    
+
 
 """
 Towards the end in the docstring code, there is the code before using GenericAPIView and mixins.
@@ -10,7 +25,12 @@ Here in the below code
 GerericView provides the core functionality and the mixin class provides the actions like list(), create(), retrieve(), update(), destroy()
 which we bind to specific http method in specific function.    
 """
-    
+
+"""
+# 2. GenericAPIView and mixins class
+
+from rest_framework import mixins
+
 class SnippetList(mixins.ListModelMixin, mixins.CreateModelMixin, generics.GenericAPIView):
 
     queryset = Snippet.objects.all()
@@ -37,20 +57,12 @@ class SnippetDetail(mixins.RetrieveModelMixin, mixins.UpdateModelMixin, mixins.D
     def delete(self, request, *args, **kwargs):
         return self.destroy(request, *args, **kwargs)
 
-
-
-
-
-
-
-
-
-
-
-
+"""
 
 
 """
+# 1. Basic APIView
+
 from rest_framework import status
 from django.http import Http404
 from rest_framework.views import APIView
