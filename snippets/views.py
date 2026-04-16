@@ -8,17 +8,6 @@ from rest_framework.response import Response
 from rest_framework.reverse import reverse
 
 
-# an endpoint for the root of our API
-@api_view(["GET"])
-def api_root(request, format=None):
-    return Response(
-        {
-            "users": reverse("user-list", request=request, format=format),
-            "snippets": reverse("snippet-list", request=request, format=format),
-        }
-    )
-
-
 """
 A viewset replaces SnippetList, SnippetDetali and SnippetHighlight
 """
@@ -120,8 +109,17 @@ Read Only Views for User
 #     serializer_class = UserSerializer
 
 
+# DELETE AFTER ADDING DEFAULT ROUTER CLASS
 
-
+# an endpoint for the root of our API
+# @api_view(["GET"])
+# def api_root(request, format=None):
+#     return Response(
+#         {
+#             "users": reverse("user-list", request=request, format=format),
+#             "snippets": reverse("snippet-list", request=request, format=format),
+#         }
+#     )
 
 
 
